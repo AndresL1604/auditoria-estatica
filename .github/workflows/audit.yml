@@ -1,0 +1,27 @@
+name: Auditoria Estatica IEEE 1028
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout codigo
+      uses: actions/checkout@v3
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: '8.0.x'
+
+    - name: Restore dependencias
+      run: dotnet restore DemoAuditApp
+
+    - name: Build con analisis estatico
+      run: dotnet build DemoAuditApp --no-restore
+
+    - name: Ejecutar auditoria estatica
+      run: pwsh ./audit-script.ps1
